@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CampusPilot AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-actions">
+      <button id="pdfModeBtn" class="small-btn" title="Cycle PDF Dark Mode">🌙 PDF Dark: Smart</button>
+      <button id="toggleSettingsBtn" class="icon-btn" title="API Key & Profile">⚙️</button>
+    </div>
+    <div class="hero-title">
+      <h1>CampusPilot <span>AI</span></h1>
+      <p class="subtitle">4-in-1 Student Workflow Copilot</p>
+      <br>
+    </div>
+  </header>
+
+
+
+  <!-- Collapsible Settings: Gemini API Key + Student Profile -->
+  <section id="settingsPanel" class="panel hidden">
+    <label for="apiKeyInput">Google Gemini API Key</label>
+    <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+
+    <label for="profileInput">Your Student Profile (for Form Tailor)</label>
+    <textarea id="profileInput" rows="10" placeholder="Enter rough notes (e.g., BTech CSE 2nd yr, Python/React, built weather app, hackathon winner)..."></textarea>
+    <button id="enhanceProfileBtn" type="button" class="small-btn" style="width: 100%; margin: 6px 0 12px 0; padding: 8px; font-weight: 600;">
+      ✨ Enhance My Profile
+    </button>
+
+    <button id="saveSettingsBtn" class="primary-btn">Save Settings</button>
+    <p id="settingsStatus" class="status-text"></p>
+  </section>
+
+
+  <!-- 4 Feature Navigation Tabs -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="hints">Hints</button>
+    <button class="tab-btn" data-tab="forms">Forms</button>
+    <button class="tab-btn" data-tab="drift">Repo Guard</button>
+    <button class="tab-btn" data-tab="tldr">TL;DR</button>
+  </nav>
+
+
+
+  <!-- Tab 1: Anti-Spoiler Coding Hint Coach -->
+  <main id="tab-hints" class="tab-content active">
+    <p class="desc">Stuck on LeetCode, HackerRank, or GFG? Get 3 progressive hints + edge cases without spoilers.</p>
+    <button id="runHintsBtn" class="primary-btn">Analyze Coding Problem</button>
+  </main>
+
+  <!-- Tab 2: Internship & Hackathon Form Tailor -->
+  <main id="tab-forms" class="tab-content">
+    <p class="desc">Reads questions on the active application form and drafts tailored answers from your saved profile.</p>
+    <button id="runFormsBtn" class="primary-btn">Draft Answers for This Form</button>
+  </main>
+
+  <!-- Tab 3: GitHub Repo & README Guard -->
+  <main id="tab-drift" class="tab-content">
+    <p class="desc">Open any GitHub repo or Pull Request to verify whether your README.md matches your latest code, features, and setup steps.</p>
+    <button id="runDriftBtn" class="primary-btn">Audit Repo &amp; README Sync</button>
+  </main>
+
+  
+  <!-- Tab 4: Universal Page & Docs TL;DR -->
+  <main id="tab-tldr" class="tab-content">
+    <p class="desc">Turn any dense article, research paper, or highlighted text into crisp key takeaways and exam/interview concepts.</p>
+    <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 10px;">
+      <label for="tldrLengthSelect" style="margin: 0; font-size: 12px; white-space: nowrap;">Summary Depth:</label>
+      <select id="tldrLengthSelect" style="flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid #d6c299; background: #1b1917; color: #f5ebd6; font-size: 12px;">
+        <option value="short">Short (Quick 3 Bullets)</option>
+        <option value="medium" selected>Medium (Balanced Overview)</option>
+        <option value="detailed">Detailed (Deep Dive for Long Articles)</option>
+      </select>
+    </div>
+    <button id="runTldrBtn" class="primary-btn">Summarize Current Page / Selection</button>
+  </main>
+
+
+
+  <!-- Shared Output Box -->
+  <section class="output-wrap">
+    <div class="output-header">
+      <span id="outputLabel">Ready</span>
+      <button id="copyOutputBtn" class="small-btn hidden">Copy</button>
+    </div>
+    <div id="outputBox" class="output-box">Click ⚙️ to paste your Gemini API key, then pick any tab above.</div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

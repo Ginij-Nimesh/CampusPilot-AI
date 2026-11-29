@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "CampusPilot AI",
+  "version": "1.1.0",
+  "description": "3-in-1 Student Workflow Copilot: Anti-Spoiler Coding Hints, Form Tailor, Exam Sprint Planner & PR Drift Guard.",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel", "tabs"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_title": "Open CampusPilot AI Sidebar"
+  }
+}
