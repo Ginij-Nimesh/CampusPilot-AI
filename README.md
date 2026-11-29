@@ -34,4 +34,4 @@
 1. Clone or download this repository.
 2. Open `chrome://extensions` in Google Chrome and enable **Developer mode** (top-right).
 3. Click **Load unpacked** and select the project folder.
-4. Click the **CampusPilot AI** icon to open the Side Panel, click **⚙️**, paste your [Google Gemini API Key](https://google.com), add your student notes (or click **✨ Enhance My Profile**), and hit **Save Settings**.
+4. Click the **CampusPilot AI** icon to open the Side Panel, click **⚙️**, paste your [Google Gemini API Key](https://aistudio.google.com/api-keys), add your student notes (or click **✨ Enhance My Profile**), and hit **Save Settings**.
